@@ -21,11 +21,14 @@ export function AuthProvider({ children }) {
 
   // Register a new user
   const signUp = async (email, password) => {
-    return await supabase.auth.signUp({
-      email,
-      password,
-    });
-  };
+  return await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: `${window.location.origin}/`,
+    },
+  });
+};
 
   // Log in an existing user
   const signIn = async (email, password) => {
