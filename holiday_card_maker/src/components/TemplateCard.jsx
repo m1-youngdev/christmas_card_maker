@@ -1,8 +1,20 @@
 
 import { Link } from "react-router-dom";
-import { ArrowRight, Gift } from "lucide-react";
+import { ArrowRight, Gift, Sparkles } from "lucide-react";
 
 function TemplateCard({ template }) {
+  const isNewYear = template.occasion === "new-year";
+
+  const OccasionIcon = isNewYear ? Sparkles : Gift;
+
+  const heading = isNewYear
+    ? "A New Beginning"
+    : "Season's Greetings";
+
+  const description = isNewYear
+    ? "Here's to new opportunities, beautiful memories and brighter days."
+    : "Wishing you love, happiness and beautiful memories.";
+
   return (
     <div className="group">
 
@@ -15,19 +27,22 @@ function TemplateCard({ template }) {
           className="h-full border rounded-xl flex flex-col items-center justify-center text-center p-4"
           style={{ borderColor: template.accent }}
         >
-          <Gift
+          {/* Occasion Icon */}
+          <OccasionIcon
             size={34}
             style={{ color: template.accent }}
             className="mb-6"
           />
 
+          {/* Occasion Heading */}
           <p
             className="text-xs uppercase tracking-[0.2em] mb-5"
             style={{ color: template.accent }}
           >
-            Season's Greetings
+            {heading}
           </p>
 
+          {/* Main Greeting */}
           <h3
             className="font-christmas text-4xl md:text-5xl"
             style={{ color: template.textColor }}
@@ -40,11 +55,12 @@ function TemplateCard({ template }) {
             style={{ backgroundColor: template.accent }}
           />
 
+          {/* Description */}
           <p
             className="text-xs leading-relaxed max-w-[180px]"
             style={{ color: template.textColor }}
           >
-            Wishing you love, happiness and beautiful memories.
+            {description}
           </p>
         </div>
       </div>
@@ -62,9 +78,9 @@ function TemplateCard({ template }) {
         </div>
 
         <Link
-          to="/templates"
+          to={`/editor?template=${template.id}`}
           className="text-[#A51D2D] hover:text-[#851624] mt-1"
-          aria-label={`Explore ${template.name} template`}
+          aria-label={`Use ${template.name} template`}
         >
           <ArrowRight size={20} />
         </Link>

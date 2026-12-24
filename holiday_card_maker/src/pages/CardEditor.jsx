@@ -1,17 +1,7 @@
-
 import { useState, useEffect } from "react";
-import {
-  useSearchParams,
-  Link,
-  useNavigate,
-} from "react-router-dom";
+import { useSearchParams, Link, useNavigate } from "react-router-dom";
 
-import {
-  ArrowLeft,
-  Download,
-  Save,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowLeft, Download, Save, CheckCircle2 } from "lucide-react";
 
 import { toJpeg } from "html-to-image";
 
@@ -34,6 +24,10 @@ function CardEditor() {
 
   const template =
     templates.find((item) => item.id === templateId) || templates[0];
+  const occasionName =
+    template.occasion === "new-year" ? "New Year" : "Christmas";
+
+  const cardTitle = `${occasionName} Card`;
 
   const [recipient, setRecipient] = useState("");
   const [message, setMessage] = useState("");
@@ -92,7 +86,7 @@ function CardEditor() {
 
       const link = document.createElement("a");
 
-      link.download = "My-Christmas-Card.jpg";
+      link.download = `My-${occasionName}-Card.jpg`;
       link.href = image;
 
       link.click();
@@ -146,7 +140,7 @@ function CardEditor() {
     setSaveMessage(
       cardId
         ? "Your card has been updated successfully!"
-        : "Your card has been saved successfully!"
+        : "Your card has been saved successfully!",
     );
   };
 
@@ -155,7 +149,6 @@ function CardEditor() {
       <Navbar />
 
       <section className="max-w-7xl mx-auto px-6 py-12">
-
         <Link
           to="/dashboard"
           className="inline-flex items-center gap-2 text-[#174B35] font-medium mb-8 hover:text-[#A51D2D]"
@@ -170,11 +163,12 @@ function CardEditor() {
           </p>
 
           <h1 className="font-christmas text-6xl text-[#174B35]">
-            {cardId ? "Edit Your Christmas Card" : "Create Your Christmas Card"}
+            {cardId ? `Edit Your ${cardTitle}` : `Create Your ${cardTitle}`}
           </h1>
 
           <p className="text-gray-600 mt-3">
-            Add your personal touch and make someone's Christmas special.
+            Add your personal touch and make someone's special day
+            memorable.{" "}
           </p>
         </div>
 
@@ -185,16 +179,12 @@ function CardEditor() {
         ) : (
           <>
             {saveError && (
-              <p className="text-red-600 text-sm mb-6">
-                {saveError}
-              </p>
+              <p className="text-red-600 text-sm mb-6">{saveError}</p>
             )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-
-              {/* Personalization Form */}
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 items-start min-w-0 w-full">
+              {" "}
               <div className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
-
                 <h2 className="text-2xl font-bold text-[#174B35] mb-6">
                   Your Message
                 </h2>
@@ -215,7 +205,7 @@ function CardEditor() {
 
                 <div className="mb-5">
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Your Christmas Message
+                    Your {occasionName} Message{" "}
                   </label>
 
                   <textarea
@@ -240,24 +230,20 @@ function CardEditor() {
                     className="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-[#174B35]"
                   />
                 </div>
-
               </div>
-
               {/* Preview and Actions */}
-              <div>
+              <div className="w-full min-w-0 flex flex-col items-center">
+                {" "}
                 <h2 className="text-xl font-bold text-[#174B35] text-center mb-6">
                   Live Preview
                 </h2>
-
                 <CardPreview
                   template={template}
                   recipient={recipient}
                   message={message}
                   sender={sender}
                 />
-
                 <div className="max-w-md mx-auto mt-8 space-y-3">
-
                   <button
                     onClick={handleDownload}
                     className="w-full bg-[#174B35] text-white py-3 rounded-full font-semibold hover:bg-[#103A29] transition"
@@ -291,7 +277,6 @@ function CardEditor() {
                       {saveMessage}
                     </p>
                   )}
-
                 </div>
               </div>
             </div>

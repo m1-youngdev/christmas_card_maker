@@ -1,7 +1,8 @@
-
 const templates = [
+  // CHRISTMAS TEMPLATES
   {
     id: 1,
+    occasion: "christmas",
     name: "Classic Christmas",
     category: "Traditional",
     background: "#174B35",
@@ -12,6 +13,7 @@ const templates = [
   },
   {
     id: 2,
+    occasion: "christmas",
     name: "Christmas Elegance",
     category: "Elegant",
     background: "#A51D2D",
@@ -22,6 +24,7 @@ const templates = [
   },
   {
     id: 3,
+    occasion: "christmas",
     name: "Winter Wishes",
     category: "Minimal",
     background: "#E9E5D9",
@@ -29,6 +32,63 @@ const templates = [
     textColor: "#174B35",
     greeting: "Joy & Peace",
     description: "A simple and beautiful way to spread Christmas joy.",
+  },
+  {
+    id: 4,
+    occasion: "christmas",
+    name: "Golden Christmas",
+    category: "Luxury",
+    background: "#24372C",
+    accent: "#E5BD68",
+    textColor: "#FFFDF8",
+    greeting: "A Golden Christmas",
+    description: "A luxurious Christmas greeting with warm golden details.",
+  },
+  {
+    id: 5,
+    occasion: "christmas",
+    name: "Christmas Cheer",
+    category: "Festive",
+    background: "#8F2635",
+    accent: "#F5E6C8",
+    textColor: "#FFFFFF",
+    greeting: "Christmas Cheer",
+    description: "A joyful design for sharing the Christmas spirit.",
+  },
+
+  // NEW YEAR TEMPLATES
+  {
+    id: 6,
+    occasion: "new-year",
+    name: "Midnight Celebration",
+    category: "Celebration",
+    background: "#101D3A",
+    accent: "#E6BD69",
+    textColor: "#FFFFFF",
+    greeting: "Happy New Year",
+    description: "Welcome the New Year with an elegant midnight-inspired design.",
+  },
+  {
+    id: 7,
+    occasion: "new-year",
+    name: "A Fresh Beginning",
+    category: "Minimal",
+    background: "#F3EBDD",
+    accent: "#B58A45",
+    textColor: "#253B32",
+    greeting: "New Beginnings",
+    description: "A clean and thoughtful design for a fresh start.",
+  },
+  {
+    id: 8,
+    occasion: "new-year",
+    name: "Golden Moments",
+    category: "Luxury",
+    background: "#35243D",
+    accent: "#E9C46A",
+    textColor: "#FFFFFF",
+    greeting: "Cheers to a New Year",
+    description: "Celebrate new opportunities with a touch of elegance.",
   },
 ];
 

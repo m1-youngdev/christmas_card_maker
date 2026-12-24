@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Gift, Heart } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import yaydayyLogo2 from "../assets/yaydayyLogo2.png"
 
 function Footer() {
   return (
@@ -11,9 +12,9 @@ function Footer() {
           {/* Brand */}
           <div>
             <Link to="/" className="flex items-center gap-2">
-              <Gift size={25} className="text-[#D6AD55]" />
-
-              <span className="font-bold text-xl">Christmas Wishes</span>
+              <img src={yaydayyLogo2} alt="Logo" 
+              className="w-4/12"
+              />
             </Link>
 
             <p className="text-white/70 text-sm leading-relaxed mt-4 max-w-xs">
@@ -67,7 +68,7 @@ function Footer() {
         {/* Social Handles */}
           <div className="flex items-center justify-center gap-4">
             <a
-              href="https://x.com/yourusername"
+              href="https://x.com/Y0ung_D3v"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#D6AD55] transition"

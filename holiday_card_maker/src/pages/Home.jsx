@@ -15,7 +15,7 @@ function Home() {
         <div className="grid md:grid-cols-2 gap-14 items-center">
           {/* Hero Content */}
           <div>
-            <div className="inline-flex items-center gap-2 bg-[#174B35]/10 text-[#174B35] px-4 py-2 rounded-full text-sm font-medium mb-6">
+            <div className="inline-flex gap-2 bg-[#174B35]/10 text-[#174B35] px-4 py-2 rounded-full text-sm font-medium mb-6">
               <Sparkles size={16} />
               Spread love this Christmas
             </div>
@@ -26,7 +26,7 @@ function Home() {
             </h1>
 
             <p className="text-gray-600 text-lg leading-relaxed mt-4 max-w-lg">
-              Create beautiful, personalized Christmas cards for the people who
+              Create beautiful, personalized Holiday cards for the people who
               matter most. Choose a design, add your heartfelt message and share
               the joy.
             </p>

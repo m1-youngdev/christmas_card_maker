@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import yaydayyLogo from "../assets/yaydayyLogo.png";
 import {
-  Gift,
   Menu,
   X,
   Home,
@@ -68,14 +68,12 @@ function Navbar() {
       <nav className="w-full bg-[#FFFDF8] border-b border-gray-100 relative z-40">
         <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="bg-[#174B35] p-2 rounded-lg">
-              <Gift size={22} className="text-white" />
-            </div>
-
-            <span className="text-lg font-bold text-[#174B35]">
-              Christmas Wishes
-            </span>
+          <Link to="/" className="flex items-center shrink-0">
+            <img
+              src={yaydayyLogo}
+              alt="Yaydayy"
+              className="h-14 object-cover object-center"
+            />
           </Link>
 
           {/* Logged-out Navigation */}
@@ -153,13 +151,13 @@ function Navbar() {
             {/* Sidebar Header */}
             <div className="flex items-center justify-between p-6 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <div className="bg-[#174B35] p-2 rounded-lg">
-                  <Gift size={20} className="text-white" />
-                </div>
-
-                <span className="font-bold text-[#174B35]">
-                  Christmas Wishes
-                </span>
+                <Link to="/" className="flex items-center shrink-0">
+                  <img
+                    src={yaydayyLogo}
+                    alt="Yaydayy"
+                    className="h-10 w-[135px] object-cover object-center"
+                  />
+                </Link>
               </div>
 
               <button

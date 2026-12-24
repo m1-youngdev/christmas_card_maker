@@ -1,6 +1,5 @@
-
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Gift, ArrowLeft } from "lucide-react";
 
 import Navbar from "../components/Navbar";
@@ -10,6 +9,7 @@ import { useAuth } from "../context/AuthContext";
 function Register() {
   const { signUp } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -47,10 +47,10 @@ function Register() {
     }
 
     if (data.session) {
-      navigate("/dashboard");
+      navigate("/dashboard")
     } else {
       setSuccess(
-        "Account created! Please check your email to confirm your account."
+        "Account created! Please check your email to confirm your account.",
       );
     }
   };
@@ -69,7 +69,6 @@ function Register() {
         </Link>
 
         <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
-
           <div className="text-center mb-8">
             <div className="w-14 h-14 bg-[#174B35] rounded-xl flex items-center justify-center mx-auto mb-4">
               <Gift size={28} className="text-[#D6AD55]" />
@@ -85,7 +84,6 @@ function Register() {
           </div>
 
           <form onSubmit={handleRegister}>
-
             <div className="mb-5">
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Email Address
@@ -132,16 +130,10 @@ function Register() {
               />
             </div>
 
-            {error && (
-              <p className="text-red-600 text-sm mb-4">
-                {error}
-              </p>
-            )}
+            {error && <p className="text-red-600 text-sm mb-4">{error}</p>}
 
             {success && (
-              <p className="text-green-700 text-sm mb-4">
-                {success}
-              </p>
+              <p className="text-green-700 text-sm mb-4">{success}</p>
             )}
 
             <button
@@ -151,7 +143,6 @@ function Register() {
             >
               {loading ? "Creating Account..." : "Create Account"}
             </button>
-
           </form>
 
           <p className="text-center text-sm text-gray-500 mt-6">
@@ -163,7 +154,6 @@ function Register() {
               Login
             </Link>
           </p>
-
         </div>
       </section>
 

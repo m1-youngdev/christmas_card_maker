@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Gift, ArrowLeft } from "lucide-react";
 
 import Navbar from "../components/Navbar";
@@ -9,6 +9,7 @@ import { useAuth } from "../context/AuthContext";
 function Login() {
   const { signIn } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -31,7 +32,10 @@ function Login() {
       return;
     }
 
-    navigate("/dashboard");
+    const destination = location.state?.from?.pathname || "/dashboard";
+    const search = location.state?.from?.search || "";
+
+    navigate(`${destination}${search}`, { replace: true });
   };
 
   return (
@@ -111,6 +115,7 @@ function Login() {
             Don't have an account?{" "}
             <Link
               to="/register"
+              state={location.state}
               className="text-[#A51D2D] font-semibold hover:underline"
             >
               Create Account

@@ -19,10 +19,10 @@ function App() {
           <Route path="/register" element={<Register />} />
 
           <Route path="/templates" element={<Templates />} />
-          <Route path="/editor" element={<CardEditor />} />
 
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/editor" element={<CardEditor />} />
           </Route>
         </Routes>
       </BrowserRouter>
