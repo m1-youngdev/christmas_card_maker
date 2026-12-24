@@ -72,7 +72,7 @@ function Navbar() {
             <img
               src={yaydayyLogo}
               alt="Yaydayy"
-              className="h-14 object-cover object-center"
+              className="w-[170px]"
             />
           </Link>
 
@@ -88,7 +88,7 @@ function Navbar() {
 
               <Link
                 to="/register"
-                className="bg-[#A51D2D] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-[#851624] transition"
+                className="bg-[#A51D2D] text-white px-5 py-2.5 rounded-full text-[14px] font-semibold hover:bg-[#851624] transition"
               >
                 Get Started
               </Link>

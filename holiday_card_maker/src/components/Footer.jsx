@@ -13,7 +13,7 @@ function Footer() {
           <div>
             <Link to="/" className="flex items-center gap-2">
               <img src={yaydayyLogo2} alt="Logo" 
-              className="w-4/12"
+              className="w-7/12" 
               />
             </Link>
 
